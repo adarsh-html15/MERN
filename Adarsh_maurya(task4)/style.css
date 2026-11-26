@@ -1,0 +1,42 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    display: grid;
+    grid-template-rows: 10vh 80vh 10vh;
+}
+
+/* images */
+.image {
+    display: grid;
+    grid-template-rows: 90% 10%;
+    grid-row: 2;
+    width: 25vw;
+    height: 100%;
+    margin: 0 auto;
+}
+
+.image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* BUttons */
+.button {
+    text-align: center;
+}
+
+.button button {
+    padding: 1.2% 2%;
+    background: linear-gradient(to right, #ff105f, #ffad06);
+}
