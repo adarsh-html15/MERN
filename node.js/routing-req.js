@@ -1,11 +1,10 @@
 const http = require('node:http');
-const fs = require('node:fs');
-const path = require('node:path');
+
 
 const server = http.createServer((req, res) => {
     res.setHeader('Content-Type', 'text/html');
 
-    if (req.method === 'GET' && req.url === '/') {
+    if (req.url === '/') {
         res.statusCode = 200;
         res.end(`
             <form action="/submitted-data" method="POST">
@@ -24,36 +23,10 @@ const server = http.createServer((req, res) => {
                 <button type="submit">Submit</button>
             </form>
         `);
-    } else if (req.method === 'POST' && req.url === '/submitted-data') {
-        let body = '';
-
-        req.on('data', (chunk) => {
-            body += chunk;
-        });
-
-        req.on('end', () => {
-            const data = new URLSearchParams(body);
-            const submittedData = [
-                `Username: ${data.get('username') || ''}`,
-                `Email: ${data.get('email') || ''}`,
-                `Phone: ${data.get('phone') || ''}`,
-                `Message: ${data.get('message') || ''}`
-            ].join('\n');
-
-            fs.writeFileSync(path.join(__dirname, 'user-data.txt'), submittedData);
-            res.statusCode = 302;
-            res.setHeader('Location', '/');
-            res.end();
-        });
-    } else {
-        res.statusCode = 404;
-        res.end('<h1>Not found</h1>');
     }
 });
 
-// starts a simple http server locally on port 3000
-server.listen(3000, '127.0.0.1', () => {
-    console.log('Listening on 127.0.0.1:3000');
+const port = Number(process.env.PORT) || 3000;
+server.listen(port, '127.0.0.1', () => {
+    console.log(`Listening on http://127.0.0.1:${port}`);
 });
-
-// run with `node server.mjs`
