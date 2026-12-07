@@ -3,7 +3,7 @@ const app  = express()
 const port = 8000;
 
 app.get('/',(req, res)=>{
-    res.send("hellow kya hal hai ")
+    res.send("hellow kya hal hai bachho")
 })
 
 app.listen(port , ()=>{
