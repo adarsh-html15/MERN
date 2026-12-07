@@ -2,8 +2,11 @@ const express = require('express')
 const app  = express()
 const port = 8000;
 
+app.use(express.json());
+
 app.get('/',(req, res)=>{
-    res.send("hellow kya hal hai bachho")
+    res.status(200)
+    .send("hellow kya hal hai bachho")
 })
 
 app.listen(port , ()=>{
