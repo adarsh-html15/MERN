@@ -1,12 +1,15 @@
 const http = require('http');
+// console.log("adarsh");
 
 
 const server = http.createServer((req, res) => {
     res.setHeader('Content-Type', 'text/html');
+    console.log("adarsh");
     if (req.url === '/') {
         res.write(`
-            <h1>hi this is maine home page.</h1>
+            <h1> Hi this is maine home page.</h1>
             </br>
+            <h2>This is nothing</h2>
             <h2><a href ="/form">click for form page</a></h2>
             <h2><a href ="/about">click for about form</a> </h2>
             <h2> <a href ="/contact">click for conatcat form </a></h2>
@@ -40,18 +43,15 @@ const server = http.createServer((req, res) => {
         `);
     } else if (req.method === 'POST' && req.url === '/submitform') {
 
-        res.write(`<h2>congress! your form has been submitted.....</h2>`)
-        res.write(`<h2><a href="/">go to home page</a></h2>`)
         let body = '';
 
         req.on('data', (chunk) => {
             body += chunk;
-            console.log(body);
-            console.log(chunk);
-            
+            console.log('chunk:', chunk.toString());
         });
 
         req.on('end', () => {
+            console.log('body:', body);
             const formData = new URLSearchParams(body);
 
             const username = formData.get('username');
@@ -60,13 +60,17 @@ const server = http.createServer((req, res) => {
             const message = formData.get('message');
 
             console.log({ username, email, phone, message });
-            res.write(`your subbmited data aare
+            res.write(`<h2>Congrats! Your form has been submitted.</h2>
+            <h2><a href="/">Go to home page</a></h2>
+            Your submitted data:
             <h2>Username is ${username}<h2>
             <h2>email is ${email}<h2>
             <h2>Phone is ${phone}<h2>
             <h2>massage is ${message}<h2>
-            `)
+            `);
+            res.end();
         });
+        return;
 
     } else if (req.url === "/about") {
 
