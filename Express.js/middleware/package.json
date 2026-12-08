@@ -1,0 +1,18 @@
+{
+  "name": "middleware",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "Adarsh the boss",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon index.js",
+    "dev":"nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "nodemon": "^3.1.14"
+  }
+}
