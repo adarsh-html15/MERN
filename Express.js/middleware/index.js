@@ -25,7 +25,7 @@ const port = 3000
 
 
 
-//api pass
+// api pass
 
 app.use("/api", (req, res, next) => {
   let { token } = req.query;
@@ -47,6 +47,12 @@ app.get('/random', (req, res) => {
   
     
   res.send('this is random page!')
+})
+
+
+app.use((req,res,next)=>{
+      res.status(404)
+      res.send(`<h1>page is not found</h1>`)
 })
 
 app.listen(port, () => {
