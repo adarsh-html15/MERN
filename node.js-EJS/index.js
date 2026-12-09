@@ -4,6 +4,7 @@ const port = 3000
 
 const path = require('path')
 
+<<<<<<< HEAD
 // app.use(express.static('public')) // agar main drectory se chala rhe ho to ye chal jayeg a
 app.use(express.static(path.join(__dirname, "/public/css"))) 
 app.use(express.static(path.join(__dirname, "/public/js"))) 
@@ -11,6 +12,8 @@ app.use(express.static(path.join(__dirname, "/public/js")))
 
 
 
+=======
+>>>>>>> 3fd397e0d7e527d1cfb635da8a170d6dfcc4881e
 app.set("view engine","ejs");
 
 app.set("views", path.join(__dirname, "views"))
